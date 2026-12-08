@@ -19,6 +19,120 @@
     "driveLabel": "Write-ups on Drive"
   },
   {
+    "id": "proxmox-soc-lab",
+    "category": "Home lab",
+    "title": "Isolated SOC Lab Host on Proxmox",
+    "thumb": "",
+    "image": "projects/proxmox-soc-lab.png",
+    "alt": "Network diagram of a Proxmox host with a management bridge on the home LAN and an isolated lab bridge with no link to it",
+    "summary": "I turned a mini-PC into a Proxmox VE host with a separate lab network for attack and detection practice. I checked the ISO hash, set a static management IP, turned off IPv6 on the lab bridge and enabled two-factor login. The lab VMs go on top of it, starting with a Windows domain controller.",
+    "tags": [
+      "Proxmox VE",
+      "Network isolation",
+      "Hardening",
+      "Two-factor auth"
+    ],
+    "demoUrl": "",
+    "sourceUrl": "",
+    "driveUrl": "https://drive.google.com/file/d/1HVjtnLvEs8JK0OAXikVk2golXEL55hPw/view?usp=drive_link",
+    "driveLabel": "Write-up on Drive"
+  },
+  {
+    "id": "dc01-windows-server",
+    "category": "Home lab",
+    "title": "Windows Server 2025 Domain Controller",
+    "thumb": "",
+    "image": "projects/dc01-windows-server.png",
+    "alt": "PowerShell output showing the corp.internal domain, its DNS zones and a successful nslookup of dc01",
+    "summary": "I built a Windows Server 2025 domain controller (DC01) on the isolated Proxmox bridge to be the main log source for my detection lab. I tested that the bridge has no path to my home network, then fixed a DNS problem caused by an .arpa domain name by rebuilding the forest as corp.internal. Audit logging, Wazuh and Kali are next.",
+    "tags": [
+      "Active Directory",
+      "Windows Server 2025",
+      "DNS",
+      "PowerShell"
+    ],
+    "demoUrl": "",
+    "sourceUrl": "",
+    "driveUrl": "https://drive.google.com/file/d/1BPiIIexQs_EUJNw1Gn3y_EaURl3U5OjW/view?usp=drive_link",
+    "driveLabel": "Write-up on Drive"
+  },
+  {
+    "id": "dc-failed-logon-auditing",
+    "category": "Home lab",
+    "title": "Failed Logon Auditing on a Domain Controller",
+    "thumb": "",
+    "image": "projects/dc-failed-logon-auditing.png",
+    "alt": "PowerShell output listing Windows security events 4625, 4771 and 4776, above a before and after comparison of the audit policy",
+    "summary": "I set up a Group Policy on my lab domain controller so it records failed Kerberos and NTLM logons, then proved it with deliberate bad logins. Comparing the audit policy before and after caught subcategories the GPO had turned off. My notes cover events 4625, 4771 and 4776 and which status codes to alert on, ahead of brute force and password spraying tests (T1110).",
+    "tags": [
+      "Group Policy",
+      "Windows Event Logs",
+      "4625 / 4771 / 4776",
+      "MITRE T1110"
+    ],
+    "demoUrl": "",
+    "sourceUrl": "",
+    "driveUrl": "https://drive.google.com/file/d/1u1OdfJqcck4JeGVjXvhAN9wG9S6s4z7i/view?usp=drive_link",
+    "driveLabel": "Write-up on Drive"
+  },
+  {
+    "id": "wazuh-siem-lab",
+    "category": "Home lab",
+    "title": "Wazuh SIEM in an Isolated Lab",
+    "thumb": "",
+    "image": "projects/wazuh-siem-lab.png",
+    "alt": "Diagram of a Wazuh agent on DC01 sending Windows events to a Wazuh server on the isolated lab bridge",
+    "summary": "I installed Wazuh on its own VM, moved it onto the isolated lab network and connected an agent on the domain controller. Failed logons reached the dashboard, but comparing the alerts with the default rules showed that one description was wrong, one was too generic, and that rules 60204 and 60205 would treat brute force and password spraying the same. Attack tests and custom rules are next.",
+    "tags": [
+      "Wazuh",
+      "SIEM",
+      "Detection engineering",
+      "Rule analysis"
+    ],
+    "demoUrl": "",
+    "sourceUrl": "",
+    "driveUrl": "https://drive.google.com/file/d/1gOyhYfaZfmSZL9ZYLtGzLero8CWgSSX5/view?usp=sharing",
+    "driveLabel": "Write-up on Drive"
+  },
+  {
+    "id": "kali-recon-firewall",
+    "category": "Home lab",
+    "title": "Baseline Recon and Firewall Hardening",
+    "thumb": "",
+    "image": "projects/kali-recon-firewall.png",
+    "alt": "A diff of two Nmap scans showing only the 5985 line removed, above a Wireshark view of SYN packets with no reply",
+    "summary": "I added a Kali attacker VM to the isolated lab, scanned the domain controller with Nmap while capturing traffic in Wireshark, blocked WinRM (TCP 5985) with one Windows Firewall rule and scanned again. The diff and the packet capture agree that only that port changed. I also locked down the Wazuh server with ufw without breaking the log pipeline, and noted what the scan did not cover.",
+    "tags": [
+      "Nmap",
+      "Wireshark",
+      "Windows Firewall",
+      "ufw"
+    ],
+    "demoUrl": "",
+    "sourceUrl": "",
+    "driveUrl": "https://drive.google.com/file/d/1ghNDE2sFuAoqjubaCvyBZrSIkUUUuudO/view?usp=sharing",
+    "driveLabel": "Write-up on Drive"
+  },
+  {
+    "id": "autopsy-deleted-files",
+    "category": "Home lab",
+    "title": "Disk Forensics with Autopsy",
+    "thumb": "",
+    "image": "projects/autopsy-deleted-files.png",
+    "alt": "Autopsy listing two deleted files flagged Unallocated, with the text of one recovered file shown below",
+    "summary": "I built a small NTFS evidence disk, deleted two files from it and used Autopsy to find them again and read one of them in full. I hashed the disk before and after the analysis to show it did not change, then built a timeline. It did not show when the files were deleted, and I list what I would check next.",
+    "tags": [
+      "Autopsy",
+      "Disk forensics",
+      "NTFS",
+      "Timeline analysis"
+    ],
+    "demoUrl": "",
+    "sourceUrl": "",
+    "driveUrl": "https://drive.google.com/file/d/1_F6W51QqXYIsWZmhHl9QXGRIabSyvbvt/view?usp=drive_link",
+    "driveLabel": "Write-up on Drive"
+  },
+  {
     "id": "esp8266-power-control",
     "category": "Home lab",
     "title": "Wi-Fi Remote PC Power Control",

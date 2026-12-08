@@ -7,7 +7,8 @@
     "description": "Hardware, operating systems, troubleshooting and support fundamentals. Core 1 (220-1201) and Core 2 (220-1202).",
     "image": "certs/cert-a-plus.png",
     "alt": "CompTIA A+ certificate for Khanh Vinh Vo",
-    "verifyUrl": "https://verify.comptia.org"
+    "verifyUrl": "https://verify.comptia.org",
+    "verifyLabel": "Verify at verify.CompTIA.org"
   },
   {
     "id": "security-plus",
@@ -17,7 +18,8 @@
     "description": "Core security concepts, threats, architecture, operations and incident response (SY0-701).",
     "image": "certs/cert-security-plus.png",
     "alt": "CompTIA Security+ certificate for Khanh Vinh Vo",
-    "verifyUrl": "https://verify.comptia.org"
+    "verifyUrl": "https://verify.comptia.org",
+    "verifyLabel": "Verify at verify.CompTIA.org"
   },
   {
     "id": "cysa-plus",
@@ -32,11 +34,13 @@
   {
     "id": "btl1",
     "name": "Blue Team Level 1 (BTL1)",
-    "status": "progress",
-    "date": "",
-    "description": "Hands-on defensive security certification from Security Blue Team covering phishing analysis, threat intelligence, digital forensics, SIEM and incident response.",
-    "image": "",
-    "alt": "",
-    "verifyUrl": ""
+    "status": "earned",
+    "date": "Certified November 12, 2026",
+    "description": "Hands-on defensive security certification from Security Blue Team (Centri) covering phishing analysis, threat intelligence, digital forensics, SIEM and incident response. Awarded after a practical 24-hour incident response exam.",
+    "image": "certs/cert-btl1.jpg",
+    "alt": "Blue Team Level 1 (BTL1) certificate for Khanh Vo",
+    "verifyUrl": "https://centri.org/verify",
+    "verifyLabel": "Verify at centri.org/verify",
+    "wide": true
   }
 ]

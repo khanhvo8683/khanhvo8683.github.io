@@ -9,6 +9,7 @@ const items = labs.map((l, i) => ({
   ...l,
   day: String(total - i).padStart(2, '0'),
   badge: (l as { badge?: string }).badge ?? '',
+  thumb: (l as { thumb?: string }).thumb ?? '',
 }));
 const categories = ['All', ...new Set(labs.map((l) => l.category))];
 const count = (c: string) => (c === 'All' ? total : labs.filter((l) => l.category === c).length);
@@ -51,8 +52,8 @@ const count = (c: string) => (c === 'All' ? total : labs.filter((l) => l.categor
             </div>
             <div class="side">
               {l.badge && (
-                <a class="badge-link" href={asset(l.badge)} target="_blank" rel="noopener noreferrer" aria-label={`Open completion certificate for ${l.title}`}>
-                  <img src={asset(l.badge)} alt="" loading="lazy" />
+                <a class="badge-link" data-full={asset(l.badge)} href={asset(l.badge)} target="_blank" rel="noopener noreferrer" title="Click to enlarge" aria-label={`Enlarge completion certificate for ${l.title}`}>
+                  <img src={asset(l.thumb || l.badge)} alt="" loading="lazy" />
                 </a>
               )}
               {l.url && <span class="go">read on Drive ↗</span>}
@@ -64,6 +65,10 @@ const count = (c: string) => (c === 'All' ? total : labs.filter((l) => l.categor
     </div>
   </div>
 </section>
+
+<div class="lightbox" id="badge-lightbox" hidden role="dialog" aria-label="Completion certificate">
+  <img id="badge-lightbox-img" src="" alt="Lab completion certificate" />
+</div>
 
 <script>
   const LIMIT = 3;
@@ -92,4 +97,18 @@ const count = (c: string) => (c === 'All' ? total : labs.filter((l) => l.categor
   });
   more.addEventListener('click', () => { open = !open; render(); });
   render();
+
+  // Click a badge to enlarge it; click anywhere or press Escape to close.
+  const box = document.getElementById('badge-lightbox') as HTMLElement;
+  const boxImg = document.getElementById('badge-lightbox-img') as HTMLImageElement;
+  const closeBox = () => { box.hidden = true; boxImg.src = ''; };
+  document.querySelectorAll<HTMLAnchorElement>('.badge-link[data-full]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      boxImg.src = a.dataset.full ?? '';
+      box.hidden = false;
+    });
+  });
+  box.addEventListener('click', closeBox);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeBox(); });
 </script>

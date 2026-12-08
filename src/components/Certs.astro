@@ -14,7 +14,7 @@ import { asset } from '../utils';
         <div class={`cert ${c.status}`}>
           {c.image ? (
             <a href={asset(c.image)} target="_blank" rel="noopener noreferrer" aria-label={`Open ${c.name} certificate in a new tab`}>
-              <img class="cert-img" src={asset(c.image)} alt={c.alt} loading="lazy" />
+              <img class={`cert-img${c.wide ? " wide" : ""}`} src={asset(c.image)} alt={c.alt} loading="lazy" />
             </a>
           ) : (
             <div class="placeholder">Certificate image appears here once earned</div>
@@ -28,7 +28,7 @@ import { asset } from '../utils';
             <div class="desc">{c.description}</div>
             {c.verifyUrl && (
               <a class="verify" href={c.verifyUrl} target="_blank" rel="noopener noreferrer">
-                Verify at verify.CompTIA.org &nearr;
+                {c.verifyLabel ?? 'Verify'} &nearr;
               </a>
             )}
           </div>
